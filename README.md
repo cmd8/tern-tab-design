@@ -1,3 +1,5 @@
+![Tab Design showing four custom Tern tabs against a mountain sunset](docs/social-preview.png)
+
 # Tern Plugin: Tab Design
 
 Give each Tern tab its own icon and background. The whole tab shares one design, even when you split it into panes. Your design stays with the tab when you rename it, switch layouts, or restart Tern.
