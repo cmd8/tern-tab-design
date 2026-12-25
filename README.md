@@ -43,7 +43,7 @@ Carly must supply a numeric tab ID to `prepare_tab` as of version 2.0. For “th
 
 Return the guidance before looking for or creating artwork. For a saved SVG or PNG, the macOS helper provides a temporary preview file for `see()`. The sample uses generic text, a short sidebar row and a longer horizontal row. With no background selected it shows light and dark surfaces. The preview expires after two minutes or upon plugin reload.
 
-Match the requested change to the subject and style of the part that stays. A themed background should communicate its subject even with the title hidden. In a batch, return the guidance once before designing and vary the subjects, compositions and techniques across tabs. After applying, call `prepare_tab(p.tab)` and use `see` to check both crops for every image. The suggested ratios are design targets and do not restrict upload dimensions.
+Match the requested change to the subject and style of the part that stays. A themed background should communicate its subject even with the title hidden. Place the focal point about 72% of the way across the tab, centered vertically. Leave the left and center quiet for the title and the far right clear for shortcuts and the close button. In a batch, return the guidance once before designing and vary the subjects, compositions and techniques across tabs. After applying, call `prepare_tab(p.tab)` and use `see` to check both crops for every image. The suggested ratios are design targets and do not restrict upload dimensions.
 
 ```lua
 p = await(plugins["tab-appearance"].prepare_tab(tabId))

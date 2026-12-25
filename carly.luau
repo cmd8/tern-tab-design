@@ -6,15 +6,15 @@ type Apply = (WindowCx, string, any) -> number
 
 -- Only plugin help and an explicit preparation call carry art direction.
 local selection = [[For "this tab", copy the (active) tab ID from the original request's Window outline. Keep that ID through retries and previews. Never retarget to live focus. If ambiguous, ask.]]
-local review = [[After applying, inspect both crops of each image with prepare_tab(p.tab) and see. Fix faint or clipped subjects. File types alone cannot verify the design.]]
+local review = [[After applying, inspect both crops of each image with prepare_tab(p.tab) and see. Move subjects clear of text and controls. Fix faint or clipped art. File types alone cannot verify the design.]]
 local usage = [[Use the plugin directly without delegating to other panes. cx.session:tabs() lists tabs across sessions. Each session's tabs field is a count. For inspect, omit from or start at 1. Quote SVG with [=[...]=]. Use string.format for variables. Pass the numeric ID to prepare_tab and the latest p.target to style_tab once.
 local api = plugins["tab-appearance"]
 local p = await(api.prepare_tab(tabId))
 await(api.style_tab(p.target, changes))]]
-local art = [[Follow the brief. Edit only requested fields. Match the existing icon or background in subject and style.
-For themed graphics, illustrate a recognizable scene, object or pattern. The theme should read with the title hidden. Winter could be a scarfed snowman, a layered alpine landscape or knitted tiles. Vary subjects, composition and technique across tabs. Avoid recoloring one gradient template unless requested.
-Design for ~9:1 and ~15:1 center-crops. Keep focal details in the middle band, clear of labels and controls. Aim for 3:1 icon contrast and 4.5:1 text contrast.
-Use a bold silhouette for the small icon. For existing icons look online first. Keep the original mark and resolution or viewBox.
+local art = [[Honor the brief. Edit only requested fields. Match the existing icon or background in subject and style.
+Make themes recognizable without text. Try scenes, objects or patterns like a scarfed snowman, alpine village or knit tiles. Vary subjects, composition and technique across tabs. Avoid recoloring one gradient template unless requested.
+Start near 9:1. Place the main background subject on the right, ~72% from the left, centered vertically. Keep the left and center quiet for titles and the far right clear for controls. Check ~9:1 and ~15:1 center-crops. Aim for 3:1 icon contrast and 4.5:1 text contrast.
+Use a bold icon silhouette. For existing icons look online first. Keep the original mark and resolution or viewBox.
 ]]
 local guidance = selection .. "\n" .. art .. review .. "\n" .. usage
 
