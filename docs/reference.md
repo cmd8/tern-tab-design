@@ -1,4 +1,4 @@
-# Tab Appearance reference
+# Tab Design reference
 
 [Back to the screenshots](../README.md)
 
@@ -7,10 +7,10 @@
 Tested with Tern 1.0.3 on macOS. The native editor and image previews use Apple's Command Line Tools to build a local helper on first use.
 
 ```sh
-tern plugin install github.com/cmd8/tern-tab-appearance
+tern plugin install github.com/cmd8/tern-tab-design
 ```
 
-In Tern, you can also choose **Preferences → Plugins → Install…** and paste `github.com/cmd8/tern-tab-appearance`.
+In Tern, you can also choose **Preferences → Plugins → Install…** and paste `github.com/cmd8/tern-tab-design`. The plugin appears as **Tab Appearance** in Tern and keeps the ID `tab-appearance` so existing shortcuts and saved styles continue to work.
 
 ## Keyboard shortcuts
 
