@@ -100,6 +100,24 @@ local function measure(cx: WindowCx)
 	end)
 end
 
+-- Tern's plugins/ops::app_id unpacks Lua IDs for the UI. The deck's
+-- data-pane contains the decimal result of hosts::tagged, with the host
+-- in the top byte and the native pane ID in the low 56 bits.
+local function deckPaneId(id: number): string
+	if id < 2^52 then return string.format("%.0f", id) end
+	local host = math.floor(id / 2^46) % 64
+	local block = math.floor(id / 2^20) % 2^24
+	local place = id % 2^20
+	local upper = host * 2^24 + block
+
+	-- upper * 2^32 + place can exceed Luau's exact integer range.
+	-- Split off six decimal digits so each intermediate stays below 2^53.
+	local base = 1000000
+	local low = (upper % base) * 2^32 + place
+	local high = math.floor(upper / base) * 2^32 + math.floor(low / base)
+	return string.format("%.0f%06d", high, low % base)
+end
+
 local function update(cx: WindowCx, styles: {[number]: Style})
 	local groups: {[number]: {string}} = {}
 	for _, pane in ipairs(cx.session:panes()) do
@@ -107,7 +125,7 @@ local function update(cx: WindowCx, styles: {[number]: Style})
 		local style = if tab then styles[tab] else nil
 		if tab and style and (style.icon or style.background) and not pane.floating then
 			groups[tab] = groups[tab] or {}
-			table.insert(groups[tab], string.format(".tn-dk-c[data-pane='%.0f']", pane.pane))
+			table.insert(groups[tab], ".tn-dk-c[data-pane='" .. deckPaneId(pane.pane) .. "']")
 		end
 	end
 	-- A focus change often leaves the same panes in the same tabs. Compare
