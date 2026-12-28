@@ -77,7 +77,7 @@ end
 
 tern.command({
 	id = "edit",
-	title = "Tab appearance: edit",
+	title = "Tab Design: edit tab",
 	description = "Change or reset the current tab’s icon and background",
 	available = function(cx)
 		return tern.runtime.os == "macos" and cx.session:focused() ~= nil and not Editor.busy()
@@ -101,7 +101,7 @@ tern.command({
 
 tern.command({
 	id = "reset",
-	title = "Tab appearance: reset",
+	title = "Tab Design: reset tab",
 	description = "Restore the current tab’s default icon and background",
 	available = function(cx)
 		return cx.session:focused() ~= nil and not Editor.busy()
@@ -114,6 +114,8 @@ tern.command({
 		if not ok then cx:toast("error", "Couldn’t reset tab appearance", tostring(err)) end
 	end,
 })
+
+require("./update")()
 
 tern.on("window_start", sync)
 -- window_start only fires once in the window, even across plugin reloads.

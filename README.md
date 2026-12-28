@@ -20,9 +20,9 @@ For better artwork, try a model with stronger visual design skills in **Settings
 
 ## Edit or reset the selected tab
 
-Press **⌘K** and search for **Tab appearance**. Choose **Edit** to preview changes or **Reset** to restore both defaults immediately.
+Press **⌘K** and search for **Tab Design**. Choose **edit tab** to preview changes or **reset tab** to restore both defaults immediately.
 
-![Search for tab appearance. Edit opens the editor. Reset immediately restores the default icon and background.](docs/screenshots/palette.png)
+![The Tab Design commands in Tern’s palette with callouts for edit tab, reset tab and update plugin](docs/screenshots/palette.png)
 
 Drop an image into the editor or click the drop zone to pick a file. You can also pair an emoji with a color or pattern. Click **Apply** to save.
 
@@ -31,5 +31,7 @@ Drop an image into the editor or click the drop zone to pick a file. You can als
 ## Get started
 
 Ask your coding agent to install `github.com/cmd8/tern-tab-design` in Tern. The editor runs on macOS.
+
+GitHub installs check for updates daily. Run **Tab Design: update plugin** to install a newer version and keep your saved designs. [Updating from an older version](docs/reference.md#updates)
 
 [Setup and requirements](docs/reference.md#install) · [Carly API](docs/reference.md#carly-api) · [Development](docs/reference.md#development)

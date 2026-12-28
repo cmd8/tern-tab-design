@@ -10,15 +10,27 @@ Tested with Tern 1.0.3 on macOS. The native editor and image previews use Apple'
 tern plugin install github.com/cmd8/tern-tab-design
 ```
 
-In Tern, you can also choose **Preferences → Plugins → Install…** and paste `github.com/cmd8/tern-tab-design`. The plugin appears as **Tab Appearance** in Tern and keeps the ID `tab-appearance` so existing shortcuts and saved styles continue to work.
+In Tern, you can also choose **Preferences → Plugins → Install…** and paste `github.com/cmd8/tern-tab-design`. The plugin appears as **Tab Design** and keeps the ID `tab-appearance` so existing shortcuts and saved styles continue to work.
+
+## Updates
+
+Starting with 2.1.0, desktop copies installed from this GitHub repository check the version in `main/plugin.toml` once a day and show one notice per newer version. Run **Tab Design: update plugin** to check immediately and install the latest version if available. Your saved designs stay in Tern’s plugin data folder.
+
+On older versions, ask your agent to run this once on the computer displaying Tern, even if you use remote tabs.
+
+```sh
+tern plugin install github.com/cmd8/tern-tab-design --force
+```
+
+Linked checkouts, forks and local directory installs skip automatic checks. Update those from their original source.
 
 ## Keyboard shortcuts
 
-Search for `plugin.tab-appearance.edit` or `plugin.tab-appearance.reset` in Keyboard settings. The palette actions work on the tab selected when you run the command. Tern 1.0.3 does not expose the tab’s right-click menu to plugins.
+Search for `plugin.tab-appearance.edit`, `plugin.tab-appearance.reset` or `plugin.tab-appearance.update` in Keyboard settings. Edit and reset apply to the selected tab. Tern 1.0.3 does not expose the tab’s right-click menu to plugins.
 
 ## Undo a style
 
-**Tab appearance: reset** immediately clears both overrides and removes the saved record. To keep one part, choose **Tab appearance: edit**, select **Use default icon** or **Use default background**, then click **Apply**.
+**Tab Design: reset tab** immediately clears both overrides and removes the saved record. To keep one part, choose **Tab Design: edit tab**, select **Use default icon** or **Use default background**, then click **Apply**.
 
 ## Storage and rendering
 
@@ -66,6 +78,7 @@ Run from the root of this repository. The cached helper executable is keyed by t
 tern plugin link "$PWD"
 tern plugin test .
 sh tests/reload.sh
+sh tests/update.sh
 sh tests/remote.sh  # Requires jq. Checks loopback remote tabs in both layouts and themes.
 ```
 
