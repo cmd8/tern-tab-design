@@ -303,7 +303,7 @@ final class Editor: NSObject, NSWindowDelegate, NSTextFieldDelegate {
         self.initial = request
         self.finish = finish
         super.init()
-        panel.title = "Tab Appearance"
+        panel.title = "Tab Design"
         panel.isReleasedWhenClosed = false
         panel.hidesOnDeactivate = false
         panel.delegate = self

@@ -50,10 +50,10 @@ carly lua "local api=plugins['tab-appearance']; q=await(api.prepare_tab(cx.sessi
 carly ok
 carly close
 tab 2
-palette "Tab appearance:"
+palette "Tab Design:"
 shot commands
 key Escape
-palette "Tab appearance: reset"
+palette "Tab Design: reset tab"
 key Enter
 wait 500
 carly open
