@@ -1,0 +1,23 @@
+ready
+layout studio
+tabs vertical
+tabs autohide off
+rename "Local"
+carly open
+carly lua "api=plugins['tab-appearance']; p=await(api.prepare_tab(cx.session:tab_of(cx.session:focused()))); return await(api.style_tab(p.target,{icon={kind='emoji',value='🌲'},background={kind='color',value='#245852'}}))"
+carly ok
+carly close
+remote loopback tester@devbox
+ready
+rename "Remote"
+carly open
+carly lua "assert(cx.session:focused() >= 2^52); p=await(api.prepare_tab(cx.session:tab_of(cx.session:focused()))); return await(api.style_tab(p.target,{icon={kind='emoji',value='🦊'},background={kind='color',value='#AC2563'}}))"
+carly ok
+carly lua "q=await(api.prepare_tab(p.tab)); assert(q.icon=='emoji 🦊' and q.background=='color #AC2563'); return q.tab"
+carly ok
+carly close
+wait 500
+shot sidebar
+tabs horizontal
+wait 500
+shot strip

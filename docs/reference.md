@@ -66,6 +66,7 @@ Run from the root of this repository. The cached helper executable is keyed by t
 tern plugin link "$PWD"
 tern plugin test .
 sh tests/reload.sh
+sh tests/remote.sh  # Requires jq. Checks loopback remote tabs in both layouts and themes.
 ```
 
 The AppKit smoke test uses a sample image, exercises both drop targets and automatically cancels the macOS chooser.
